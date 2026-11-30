@@ -6,9 +6,10 @@ Option Explicit
 '
 ' Exportiert werden nur Karteieinträge, denen in den letzten 7 Jahren etwas zugeordnet war:
 ' Ausgangsrechnungen, Eingangsrechnungen, Zahlungseingänge, Zahlungsausgänge, Leistungen,
-' Lieferscheine, Buchungen oder Verrechnungen. Je Eintrag: alle Felder aus T_Kartei,
+' Lieferscheine, Buchungen oder Verrechnungen. Dazu alle Einträge mit Text im Memo
+' (Feld Anmerkungen), auch ohne solche Zuordnungen. Je Eintrag: alle Felder aus T_Kartei,
 ' die Zahlungsart, Ansprechpartner, Adressen, Markierungen und eine Übersicht, was
-' im Zeitraum zugeordnet war (Anzahl und letztes Datum je Art).
+' im Zeitraum zugeordnet war (Anzahl und letztes Datum je Art; leer, wenn nur das Memo zählt).
 '
 ' Geschwindigkeit: Jede Tabelle wird nur einmal gruppiert gelesen (auch die Server-Tabelle
 ' T_Leistungen, ohne Verknüpfung mit lokalen Tabellen), der Rest läuft über Dictionaries.
@@ -21,7 +22,7 @@ Public Sub KollegaExportStarten()
 
     Datei = CurrentProject.Path & "\Kollega_Kartei_" & Format(Date, "yyyy-mm-dd") & ".json"
     Datei = InputBox("Karteieinträge mit Rechnungen, Zahlungen oder Leistungen in den letzten " & JAHRE & _
-                     " Jahren werden als JSON-Datei für Kollega gespeichert." & vbCrLf & vbCrLf & "Datei:", _
+                     " Jahren oder mit Text im Memo werden als JSON-Datei für Kollega gespeichert." & vbCrLf & vbCrLf & "Datei:", _
                      "Export nach Kollega", Datei)
     If Datei = "" Then Exit Sub
 
@@ -58,6 +59,7 @@ Public Function ExportiereKartei(Datei As String) As Long
     Aktivitaet Akt, "Lieferscheine", "T_Lieferscheine", "KarteiID", "Datum", Grenze
     Aktivitaet Akt, "Buchungen", "T_Buchungen", "KarteiID", "Datum", Grenze
     Aktivitaet Akt, "Verrechnungen", "T_VerrechnungKunden", "KarteiID", "DatumBis", Grenze
+    MemoEintraege Akt
 
     ' Unterlisten je Karteieintrag
     Set Ansp = Unterliste(Akt, "SELECT * FROM T_Ansprechpartner ORDER BY KarteiID, ID")
@@ -116,6 +118,22 @@ Private Sub Aktivitaet(Akt As Object, Art As String, Tabelle As String, KarteiFe
         KID = rs!KID
         If Not Akt.Exists(KID) Then Akt.Add KID, CreateObject("Scripting.Dictionary")
         Akt(KID).Add Art, Array(rs!Anz.Value, rs!Letzte.Value)
+        rs.MoveNext
+    Loop
+    rs.Close
+End Sub
+
+' Karteieinträge mit Text im Memo (Feld Anmerkungen) kommen mit, auch ohne Zuordnungen.
+' Nur Leerzeichen, Tabulatoren oder Zeilenumbrüche zählen nicht als Text.
+Private Sub MemoEintraege(Akt As Object)
+    Dim rs As DAO.Recordset, KID As Long, T As String
+    Set rs = CurrentDb.OpenRecordset("SELECT ID, Anmerkungen FROM T_Kartei WHERE Anmerkungen Is Not Null", dbOpenSnapshot)
+    Do While Not rs.EOF
+        T = Replace(Replace(Replace(rs!Anmerkungen.Value, vbCr, ""), vbLf, ""), vbTab, "")
+        If Trim(T) <> "" Then
+            KID = rs!ID
+            If Not Akt.Exists(KID) Then Akt.Add KID, CreateObject("Scripting.Dictionary")
+        End If
         rs.MoveNext
     Loop
     rs.Close

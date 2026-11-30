@@ -366,7 +366,7 @@ Begin Form
                     Caption ="Export nach Kollega"
                     OnClick ="[Event Procedure]"
                     FontName ="Arial"
-                    ControlTipText ="Karteieinträge mit Rechnungen, Zahlungen oder Leistungen der letzten 7 Jahre als JSON-Datei für Kollega"
+                    ControlTipText ="Karteieinträge mit Rechnungen, Zahlungen oder Leistungen der letzten 7 Jahre oder mit Memo als JSON-Datei für Kollega"
                     LeftPadding =60
                     RightPadding =75
                     BottomPadding =120
