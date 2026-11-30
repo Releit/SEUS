@@ -14,7 +14,7 @@ Begin Form
     GridY =10
     Width =7937
     DatasheetFontHeight =11
-    ItemSuffix =24
+    ItemSuffix =25
     Right =50000
     Bottom =50000
     RecSrcDt = Begin
@@ -61,7 +61,7 @@ Begin Form
             BorderLineStyle =0
         End
         Begin Section
-            Height =4535
+            Height =4800
             BackColor =15527148
             Name ="Detailbereich"
             Begin
@@ -105,7 +105,7 @@ Begin Form
                 Begin CommandButton
                     OverlapFlags =85
                     Left =2325
-                    Top =3405
+                    Top =4050
                     Width =3236
                     Height =576
                     TabIndex =4
@@ -329,6 +329,44 @@ Begin Form
                     OnClick ="[Event Procedure]"
                     FontName ="Arial"
                     ControlTipText ="Karteieinträge ohne Rechnung seit 7 Jahren"
+                    LeftPadding =60
+                    RightPadding =75
+                    BottomPadding =120
+                    ImageData = Begin
+                        0x00000000
+                    End
+
+                    ForeThemeColorIndex =1
+                    UseTheme =1
+                    Bevel =-1
+                    Gradient =25
+                    BackThemeColorIndex =9
+                    BorderThemeColorIndex =9
+                    HoverThemeColorIndex =9
+                    HoverTint =80.0
+                    PressedThemeColorIndex =9
+                    PressedShade =80.0
+                    HoverForeThemeColorIndex =1
+                    PressedForeThemeColorIndex =1
+                    Shadow =-1
+                    QuickStyle =42
+                    QuickStyleMask =-1
+                    Overlaps =1
+                End
+                Begin CommandButton
+                    OverlapFlags =215
+                    Left =585
+                    Top =3345
+                    Width =3236
+                    Height =572
+                    FontSize =12
+                    FontWeight =700
+                    TabIndex =7
+                    Name ="cmdKollegaExport"
+                    Caption ="Export nach Kollega"
+                    OnClick ="[Event Procedure]"
+                    FontName ="Arial"
+                    ControlTipText ="Karteieinträge mit Rechnungen, Zahlungen oder Leistungen der letzten 7 Jahre als JSON-Datei für Kollega"
                     LeftPadding =60
                     RightPadding =75
                     BottomPadding =120

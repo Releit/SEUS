@@ -21,6 +21,10 @@ Private Sub cmdKarteiOhneRechnung_Click()
     DoCmd.OpenForm "KarteiOhneRechnung"
 End Sub
 
+Private Sub cmdKollegaExport_Click()
+    KollegaExportStarten
+End Sub
+
 Private Sub cmdKartei_Click()
     DoCmd.OpenForm "KarteiListe"
 End Sub
